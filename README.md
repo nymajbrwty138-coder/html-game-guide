@@ -2,7 +2,7 @@
 
 **از صفر تا ساخت بازی‌های ساده مرورگری با HTML + CSS + JavaScript**
 
-این مخزن یک راهنمای قدم‌به‌قدم و کاربردی برای کسانی است که می‌خواهند بازی‌های ساده تحت مرورگر بسازند.
+این مخزن یک راهنمای قدم‌به‌قدم و کاربردی برای ساخت بازی‌های ۲بعدی ساده در مرورگر است.
 
 ---
 
@@ -15,7 +15,7 @@
 - [مرحله ۲: حلقه بازی (Game Loop)](#مرحله-۲-حلقه-بازی-game-loop)
 - [مرحله ۳: کنترل کیبورد](#مرحله-۳-کنترل-کیبورد)
 - [مرحله ۴: حرکت و برخورد](#مرحله-۴-حرکت-و-برخورد)
-- [مثال کامل: بازی ساده](#مثال-کامل-بازی-ساده)
+- [مثال کامل](#مثال-کامل)
 - [ایده‌های بعدی](#ایده‌های-بعدی)
 
 ---
@@ -23,7 +23,7 @@
 ## مقدمه
 
 برای ساخت بازی‌های ساده نیازی به موتورهای سنگین مثل Unity نیست.  
-با همان HTML، CSS و JavaScript خالص می‌توانید بازی‌های ۲بعدی جالب بسازید که در مرورگر اجرا می‌شوند.
+با HTML، CSS و JavaScript خالص می‌توانید بازی‌های ۲بعدی جالب بسازید که مستقیم در مرورگر اجرا می‌شوند.
 
 ---
 
@@ -31,7 +31,7 @@
 
 - آشنایی خیلی پایه با HTML و CSS
 - آشنایی اولیه با JavaScript (متغیر، تابع، شرط)
-- یک ویرایشگر کد (VS Code پیشنهاد می‌شود)
+- ویرایشگر کد (VS Code پیشنهاد می‌شود)
 
 ---
 
@@ -39,17 +39,15 @@
 
 تقریباً همه بازی‌های ساده این بخش‌ها را دارند:
 
-1. **Canvas** یا عناصر HTML برای نمایش
-2. **Game Loop** (حلقه اصلی بازی)
+1. **Canvas** برای نمایش
+2. **Game Loop** (حلقه اصلی)
 3. **ورودی کاربر** (کیبورد یا ماوس)
 4. **منطق بازی** (حرکت، برخورد، امتیاز)
-5. **رسم / به‌روزرسانی صفحه**
+5. **رسم صفحه**
 
 ---
 
 ## مرحله ۱: آماده‌سازی صفحه
-
-یک فایل `index.html` بسازید:
 
 ```html
 <!DOCTYPE html>
@@ -60,15 +58,16 @@
   <style>
     body {
       margin: 0;
-      background: #111;
+      background: #0f172a;
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
     }
     canvas {
-      background: #222;
-      border: 2px solid #444;
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 8px;
     }
   </style>
 </head>
@@ -83,19 +82,17 @@
 
 ## مرحله ۲: حلقه بازی (Game Loop)
 
-قلب هر بازی، حلقه‌ای است که مدام اجرا می‌شود:
-
 ```js
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 
 function update() {
-  // منطق بازی اینجا نوشته می‌شود
+  // منطق بازی
 }
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  // رسم اشیاء اینجا انجام می‌شود
+  // رسم اشیاء
 }
 
 function gameLoop() {
@@ -107,8 +104,6 @@ function gameLoop() {
 gameLoop();
 ```
 
-`requestAnimationFrame` بهترین روش برای اجرای نرم حلقه بازی است.
-
 ---
 
 ## مرحله ۳: کنترل کیبورد
@@ -116,71 +111,54 @@ gameLoop();
 ```js
 const keys = {};
 
-window.addEventListener("keydown", (e) => {
-  keys[e.key] = true;
-});
-
-window.addEventListener("keyup", (e) => {
-  keys[e.key] = false;
-});
-```
-
-بعد در تابع `update` می‌توانید از آن استفاده کنید:
-
-```js
-if (keys["ArrowRight"]) player.x += 3;
-if (keys["ArrowLeft"])  player.x -= 3;
+window.addEventListener("keydown", e => keys[e.key] = true);
+window.addEventListener("keyup", e => keys[e.key] = false);
 ```
 
 ---
 
 ## مرحله ۴: حرکت و برخورد
 
-یک بازیکن ساده تعریف کنید:
-
 ```js
 const player = {
   x: 200,
-  y: 250,
+  y: 140,
   width: 40,
   height: 40,
+  speed: 4,
   color: "#4ade80"
 };
-```
 
-و در `draw` آن را بکشید:
+function update() {
+  if (keys["ArrowRight"] || keys["d"]) player.x += player.speed;
+  if (keys["ArrowLeft"]  || keys["a"]) player.x -= player.speed;
+  if (keys["ArrowUp"]    || keys["w"]) player.y -= player.speed;
+  if (keys["ArrowDown"]  || keys["s"]) player.y += player.speed;
 
-```js
-ctx.fillStyle = player.color;
-ctx.fillRect(player.x, player.y, player.width, player.height);
-```
-
-برای برخورد ساده (مثلاً با دیوار):
-
-```js
-if (player.x < 0) player.x = 0;
-if (player.x + player.width > canvas.width) {
-  player.x = canvas.width - player.width;
+  // محدود کردن به صفحه
+  player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
+  player.y = Math.max(0, Math.min(canvas.height - player.height, player.y));
 }
 ```
 
 ---
 
-## مثال کامل: بازی ساده
+## مثال کامل
 
-فایل‌های کامل یک بازی خیلی ساده (حرکت مربع با کیبورد) در پوشه `examples/simple-move` قرار دارد.
+یک مثال کامل و قابل اجرا در پوشه زیر قرار دارد:
+
+**[examples/simple-move](./examples/simple-move)**
+
+فقط فایل `index.html` را در مرورگر باز کنید.
 
 ---
 
 ## ایده‌های بعدی
 
-بعد از اینکه حرکت را یاد گرفتید، می‌توانید این‌ها را اضافه کنید:
-
-- دشمنان که خودکار حرکت می‌کنند
-- شلیک گلوله
+- اضافه کردن دشمن
 - سیستم امتیاز
-- صفحه شروع و تمام شدن بازی
-- صدا (با Web Audio API)
+- شلیک گلوله
+- صفحه شروع و Game Over
 - استفاده از تصویر به جای شکل ساده
 
 ---
