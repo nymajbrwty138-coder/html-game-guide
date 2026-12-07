@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جمع‌آوری سکه - مثال بازی</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #e2e8f0;
+    }
+    .hud {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+    canvas {
+      background: #1e293b;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      max-width: 100%;
+    }
+    .hint {
+      margin-top: 12px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div>امتیاز: <span id="score">0</span></div>
+    <div>زمان: <span id="time">30</span>ث</div>
+  </div>
+  <canvas id="game" width="480" height="320"></canvas>
+  <div class="hint">با فلش‌ها یا WASD حرکت کنید • سکه‌ها را جمع کنید</div>
+  <script src="game.js"></script>
+</body>
+</html>
