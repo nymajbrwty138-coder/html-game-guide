@@ -26,12 +26,12 @@ function spawnCoin() {
   });
 }
 
-// شروع با چند سکه
+// Start with a few coins
 for (let i = 0; i < 5; i++) spawnCoin();
 
 window.addEventListener("keydown", (e) => {
   keys[e.key] = true;
-  // جلوگیری از اسکرول صفحه با فلش‌ها
+  // Prevent page scrolling with arrow keys
   if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
     e.preventDefault();
   }
@@ -57,11 +57,11 @@ function update(dt) {
   if (keys["ArrowUp"] || keys["w"] || keys["W"]) player.y -= player.speed;
   if (keys["ArrowDown"] || keys["s"] || keys["S"]) player.y += player.speed;
 
-  // مرزها
+  // Boundaries
   player.x = Math.max(0, Math.min(canvas.width - player.size, player.x));
   player.y = Math.max(0, Math.min(canvas.height - player.size, player.y));
 
-  // برخورد با سکه‌ها
+  // Coin collision
   for (let i = coins.length - 1; i >= 0; i--) {
     if (rectsCollide(player, coins[i])) {
       coins.splice(i, 1);
@@ -71,7 +71,7 @@ function update(dt) {
     }
   }
 
-  // تایمر
+  // Timer
   timeLeft -= dt;
   timeEl.textContent = Math.max(0, Math.ceil(timeLeft));
   if (timeLeft <= 0) {
@@ -82,13 +82,13 @@ function update(dt) {
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // بازیکن
+  // Player
   ctx.fillStyle = player.color;
   ctx.beginPath();
   ctx.roundRect(player.x, player.y, player.size, player.size, 6);
   ctx.fill();
 
-  // سکه‌ها
+  // Coins
   coins.forEach((c) => {
     ctx.fillStyle = c.color;
     ctx.beginPath();
@@ -102,9 +102,9 @@ function draw() {
     ctx.fillStyle = "#f8fafc";
     ctx.font = "bold 28px system-ui";
     ctx.textAlign = "center";
-    ctx.fillText("زمان تمام شد!", canvas.width / 2, canvas.height / 2 - 10);
+    ctx.fillText("Time's up!", canvas.width / 2, canvas.height / 2 - 10);
     ctx.font = "18px system-ui";
-    ctx.fillText(`امتیاز نهایی: ${score}`, canvas.width / 2, canvas.height / 2 + 26);
+    ctx.fillText(`Final score: ${score}`, canvas.width / 2, canvas.height / 2 + 26);
   }
 }
 

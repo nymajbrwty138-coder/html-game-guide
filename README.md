@@ -1,9 +1,9 @@
 <div align="center">
 
-# راهنمای ساخت بازی با HTML
+# HTML Game Guide
 
-**از صفر تا ساخت بازی‌های ساده مرورگری**  
-با HTML + CSS + JavaScript
+**From zero to simple browser games**  
+with HTML + CSS + JavaScript
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Examples](https://img.shields.io/badge/Examples-2-22d3ee)](./examples)
@@ -12,28 +12,30 @@
 
 ---
 
-### این مخزن چیست؟
+### What is this repository?
 
-یک راهنمای قدم‌به‌قدم و کاربردی برای کسانی که می‌خواهند بازی‌های ۲بعدی ساده در مرورگر بسازند — بدون نیاز به موتورهای سنگین مثل Unity.
+A practical, step-by-step guide for building simple 2D browser games — without heavy engines like Unity.
 
----
-
-### محتویات
-
-- **[GUIDE.md](./GUIDE.md)** — راهنمای کامل و ساخت‌یافته
-- مثال‌های آماده و قابل اجرا:
-  - [simple-move](./examples/simple-move) — حرکت ساده
-  - [collect-coins](./examples/collect-coins) — جمع‌آوری سکه + تایمر + امتیاز
+Everything runs in the browser. No build step required.
 
 ---
 
-### شروع سریع
+### Contents
 
-1. یکی از پوشه‌های داخل `examples` را باز کنید
-2. فایل `index.html` را مستقیماً در مرورگر باز کنید
-3. کد را مطالعه و تغییر دهید
+- **[GUIDE.md](./GUIDE.md)** — Complete structured guide
+- Ready-to-run examples:
+  - [simple-move](./examples/simple-move) — Basic player movement
+  - [collect-coins](./examples/collect-coins) — Coin collection + timer + score
 
-یا از طریق ترمینال:
+---
+
+### Quick Start
+
+1. Open any folder inside `examples`
+2. Open `index.html` directly in a modern browser
+3. Study and modify the code
+
+Or serve locally:
 
 ```bash
 npx serve .
@@ -41,18 +43,28 @@ npx serve .
 
 ---
 
-### ایده‌های بعدی
+### Next Ideas
 
-- اضافه کردن دشمن
-- سیستم امتیاز و جان
-- شلیک گلوله
-- صفحه شروع و Game Over
-- استفاده از تصویر به جای شکل ساده
-- ذخیره Highest Score با localStorage
+- Add moving enemies
+- Lives / health system
+- Shooting
+- Start screen and Game Over screen
+- Use sprites instead of simple shapes
+- Save high score with `localStorage`
+- Add sound effects
 
 ---
 
-### مجوز
+### Privacy & Security
+
+- No external network requests
+- No analytics or tracking
+- No data leaves the browser
+- All game state stays local
+
+---
+
+### License
 
 MIT
 
@@ -60,6 +72,6 @@ MIT
 
 <div align="center">
 
-اگر این راهنما براتون مفید بود، **ستاره دادن** کمک بزرگی است.
+If this guide helps you, a **star** is greatly appreciated.
 
 </div>

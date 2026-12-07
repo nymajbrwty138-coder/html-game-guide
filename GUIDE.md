@@ -1,33 +1,33 @@
-# راهنمای کامل ساخت بازی با HTML + CSS + JavaScript
+# Complete Guide to Building Games with HTML + CSS + JavaScript
 
-این راهنما قدم‌به‌قدم و عملی است. هدف این است که بعد از خواندن آن بتوانید یک بازی ساده و قابل‌اجرا در مرورگر بسازید.
-
----
-
-## ۱. پیش‌نیازها
-
-- آشنایی خیلی پایه با HTML و CSS
-- آشنایی با متغیر، تابع و شرط در JavaScript
-- یک ادیتور (VS Code پیشنهاد می‌شود)
-- مرورگر مدرن (Chrome / Firefox / Edge)
-
-نیازی به نصب هیچ چیزی نیست.
+This is a practical, step-by-step guide. After reading it you should be able to create a simple, fully playable browser game.
 
 ---
 
-## ۲. ساختار اصلی یک بازی ۲بعدی
+## 1. Prerequisites
 
-تقریباً همه بازی‌های ساده این بخش‌ها را دارند:
+- Basic familiarity with HTML and CSS
+- Understanding of variables, functions, and conditionals in JavaScript
+- A code editor (VS Code recommended)
+- A modern browser (Chrome / Firefox / Edge)
 
-1. **Canvas** — صفحه رسم
-2. **Game Loop** — حلقه‌ای که مدام اجرا می‌شود
-3. **Update** — منطق بازی (حرکت، برخورد، امتیاز)
-4. **Draw** — رسم همه چیز روی صفحه
-5. **Input** — گرفتن ورودی کیبورد یا ماوس
+Nothing needs to be installed.
 
 ---
 
-## ۳. آماده‌سازی Canvas
+## 2. Core Structure of a 2D Game
+
+Almost every simple game has these parts:
+
+1. **Canvas** — the drawing surface
+2. **Game Loop** — the continuous loop that runs the game
+3. **Update** — game logic (movement, collisions, score)
+4. **Draw** — render everything to the screen
+5. **Input** — keyboard or mouse handling
+
+---
+
+## 3. Setting Up the Canvas
 
 ```html
 <canvas id="game" width="480" height="320"></canvas>
@@ -37,11 +37,11 @@
 </script>
 ```
 
-`ctx` ابزار رسم است. با آن مستطیل، دایره، متن و تصویر می‌کشیم.
+`ctx` is the drawing context. Use it to draw rectangles, circles, text, and images.
 
 ---
 
-## ۴. حلقه بازی (Game Loop)
+## 4. The Game Loop
 
 ```js
 function gameLoop() {
@@ -52,11 +52,11 @@ function gameLoop() {
 gameLoop();
 ```
 
-`requestAnimationFrame` بهترین روش برای اجرای نرم حلقه است (معمولاً ۶۰ فریم در ثانیه).
+`requestAnimationFrame` is the preferred way to run a smooth loop (usually ~60 FPS).
 
 ---
 
-## ۵. کنترل کیبورد
+## 5. Keyboard Input
 
 ```js
 const keys = {};
@@ -64,15 +64,15 @@ const keys = {};
 window.addEventListener("keydown", e => keys[e.key] = true);
 window.addEventListener("keyup", e => keys[e.key] = false);
 
-// داخل update:
+// Inside update:
 if (keys["ArrowRight"]) player.x += speed;
 ```
 
 ---
 
-## ۶. برخورد (Collision)
+## 6. Collision Detection
 
-ساده‌ترین روش برای مستطیل‌ها:
+Simplest method for axis-aligned rectangles:
 
 ```js
 function collide(a, b) {
@@ -85,34 +85,34 @@ function collide(a, b) {
 
 ---
 
-## ۷. مثال‌های آماده
+## 7. Ready Examples
 
-| مثال | توضیح |
-|------|--------|
-| [simple-move](./examples/simple-move) | حرکت ساده بازیکن |
-| [collect-coins](./examples/collect-coins) | جمع‌آوری سکه + تایمر + امتیاز |
+| Example | Description |
+|---------|-------------|
+| [simple-move](./examples/simple-move) | Basic player movement |
+| [collect-coins](./examples/collect-coins) | Coin collection + timer + score |
 
-فقط فایل `index.html` را در مرورگر باز کنید.
-
----
-
-## ۸. ایده‌های بعدی برای گسترش
-
-- اضافه کردن دشمن که حرکت می‌کند
-- سیستم جان (lives)
-- شلیک گلوله
-- صفحه شروع و Game Over
-- استفاده از تصویر (Sprite) به جای شکل ساده
-- ذخیره بالاترین امتیاز در `localStorage`
-- اضافه کردن صدا
+Just open `index.html` in a browser.
 
 ---
 
-## ۹. نکات مهم
+## 8. Ideas for Expansion
 
-- همیشه منطق را از رسم جدا کنید (`update` و `draw`)
-- از `requestAnimationFrame` استفاده کنید نه `setInterval`
-- مرزهای صفحه را چک کنید تا بازیکن بیرون نرود
-- برای بازی‌های پیچیده‌تر بعداً می‌توانید از کتابخانه‌هایی مثل Phaser استفاده کنید، اما اول مفاهیم پایه را مسلط شوید.
+- Add moving enemies
+- Lives system
+- Shooting projectiles
+- Start screen and Game Over screen
+- Use image sprites instead of shapes
+- Save highest score with `localStorage`
+- Add sound
 
-موفق باشید!
+---
+
+## 9. Important Tips
+
+- Always separate logic from rendering (`update` and `draw`)
+- Prefer `requestAnimationFrame` over `setInterval`
+- Clamp player position so it cannot leave the canvas
+- For more complex games you can later move to libraries like Phaser, but master the fundamentals first.
+
+Happy coding!

@@ -21,12 +21,12 @@ window.addEventListener("keyup", (e) => {
 });
 
 function update() {
-  if (keys["ArrowRight"] || keys["d"]) player.x += player.speed;
-  if (keys["ArrowLeft"] || keys["a"])  player.x -= player.speed;
-  if (keys["ArrowUp"] || keys["w"])    player.y -= player.speed;
-  if (keys["ArrowDown"] || keys["s"])  player.y += player.speed;
+  if (keys["ArrowRight"] || keys["d"] || keys["D"]) player.x += player.speed;
+  if (keys["ArrowLeft"] || keys["a"] || keys["A"])  player.x -= player.speed;
+  if (keys["ArrowUp"] || keys["w"] || keys["W"])    player.y -= player.speed;
+  if (keys["ArrowDown"] || keys["s"] || keys["S"])  player.y += player.speed;
 
-  // جلوگیری از بیرون رفتن از صفحه
+  // Keep player inside the canvas
   if (player.x < 0) player.x = 0;
   if (player.y < 0) player.y = 0;
   if (player.x + player.width > canvas.width) {
